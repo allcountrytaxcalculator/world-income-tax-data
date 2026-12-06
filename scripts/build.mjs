@@ -103,13 +103,14 @@ const sorted = [...rows].sort((a, b) => kept60(b) - kept60(a));
 const line = r => `| ${r.country} | ${r.currency} | ${num(r.gross_60k_usd_local)} | ${num(r.take_home_60k_usd_local)} | ${pct(kept60(r))} |`;
 const HEAD = '| Country | Currency | Salary (USD 60k) | Take-home | Kept |\n|---|---|--:|--:|--:|';
 const blocks = {
-  badges: [
-    `[![Validate](https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml/badge.svg)](https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml)`,
-    `[![License: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-2f6feb)](LICENSE)`,
-    `![Tax year](https://img.shields.io/badge/tax%20year-${countries.taxYear}-2f6feb)`,
-    `![Countries](https://img.shields.io/badge/countries-${nations}-1f883d)`,
-    `![Regions](https://img.shields.io/badge/states%2C%20provinces%2C%20regions%2C%20cantons-${regionCount}-1f883d)`,
-    `![Formats](https://img.shields.io/badge/format-JSON%20%7C%20CSV-6e7781)`].join('\n'),
+  badges: [ // HTML, not markdown: GitHub does not read markdown inside the centred <p>
+    ['Validate', 'https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml/badge.svg', 'https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml'],
+    ['Data license: CC BY 4.0', 'https://img.shields.io/badge/data-CC%20BY%204.0-2f6feb', 'LICENSE'],
+    [`Tax year ${countries.taxYear}`, `https://img.shields.io/badge/tax%20year-${countries.taxYear}-2f6feb`],
+    [`${nations} countries`, `https://img.shields.io/badge/countries-${nations}-1f883d`, 'docs/countries.md'],
+    [`${regionCount} states, provinces, regions and cantons`, `https://img.shields.io/badge/states%2C%20provinces%2C%20regions%2C%20cantons-${regionCount}-1f883d`, 'docs/regions.md'],
+    ['Formats: JSON and CSV', 'https://img.shields.io/badge/format-JSON%20%7C%20CSV-6e7781']]
+    .map(([alt, img, href]) => href ? `<a href="${href}"><img src="${img}" alt="${alt}"></a>` : `<img src="${img}" alt="${alt}">`).join('\n'),
   coverage: `| File | Covers | Records | Year |
 |---|---|--:|---|
 | [\`countries.json\`](data/countries.json) | National income tax bands, allowances, credits and employee social contributions | ${Object.keys(C).length} | ${countries.taxYear} |

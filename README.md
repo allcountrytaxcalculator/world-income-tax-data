@@ -8,12 +8,12 @@
 
 <p align="center">
 <!-- BEGIN:badges -->
-[![Validate](https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml/badge.svg)](https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml)
-[![License: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-2f6feb)](LICENSE)
-![Tax year](https://img.shields.io/badge/tax%20year-2026-2f6feb)
-![Countries](https://img.shields.io/badge/countries-76-1f883d)
-![Regions](https://img.shields.io/badge/states%2C%20provinces%2C%20regions%2C%20cantons-105-1f883d)
-![Formats](https://img.shields.io/badge/format-JSON%20%7C%20CSV-6e7781)
+<a href="https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml"><img src="https://github.com/allcountrytaxcalculator/world-income-tax-data/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/data-CC%20BY%204.0-2f6feb" alt="Data license: CC BY 4.0"></a>
+<img src="https://img.shields.io/badge/tax%20year-2026-2f6feb" alt="Tax year 2026">
+<a href="docs/countries.md"><img src="https://img.shields.io/badge/countries-76-1f883d" alt="76 countries"></a>
+<a href="docs/regions.md"><img src="https://img.shields.io/badge/states%2C%20provinces%2C%20regions%2C%20cantons-105-1f883d" alt="105 states, provinces, regions and cantons"></a>
+<img src="https://img.shields.io/badge/format-JSON%20%7C%20CSV-6e7781" alt="Formats: JSON and CSV">
 <!-- END:badges -->
 </p>
 
