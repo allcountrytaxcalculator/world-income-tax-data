@@ -1,7 +1,8 @@
 // Writes everything in this repo that is made from data/: the tables inside README.md, the charts, docs/ and datapackage.json.
 // Run after changing anything in data/:  npm run build
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
-import { countries, usStates, canadaProvinces, spainRegions, swissCantons, takeHome } from '../index.js';
+import { countries, usStates, canadaProvinces, spainRegions, swissCantons, takeHome, bands } from '../index.js';
+import assert from 'node:assert/strict';
 
 const root = new URL('../', import.meta.url);
 const write = (path, text) => { const url = new URL(path, root); mkdirSync(new URL('.', url), { recursive: true }); writeFileSync(url, text); };
@@ -127,8 +128,75 @@ const blocks = {
 |---|---|---|--:|
 ${[...traps].sort((a, b) => (b.trap_rate_on_raise ?? 9) - (a.trap_rate_on_raise ?? 9)).map(r => `| ${r.country} | ${r.currency} | ${num(r.trap_from_local)} to ${num(r.trap_to_local)} | ${r.trap_rate_on_raise === null ? 'Step: take-home falls' : pct(r.trap_rate_on_raise)} |`).join('\n')}`,
 };
+// ---------- worked examples: every figure computed from the files, and checked against take-home.csv where it can be ----------
+const money = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const csv = id => rows.find(r => r.id === id);
+const socOf = (c, gross) => c.soc.reduce((s, t) => s + bands(gross, t), 0);
+const rateAt = (table, x) => (table.find(([cap]) => cap === null || x < cap) || table.at(-1))[1];
+// UK, 40,000 pounds: allowance, then bands; National Insurance on gross pay
+const uk = C.uk, ukG = 40000, ukTax = bands(ukG - uk.allow, uk.tax), ukNi = socOf(uk, ukG), ukNet = ukG - ukTax - ukNi;
+const ukMarg = rateAt(uk.tax, ukG - uk.allow) + rateAt(uk.soc[0], ukG);
+{ const r = csv('uk'), g = r.gross_60k_usd_local; assert.equal(Math.round(g - bands(g - uk.allow, uk.tax) - socOf(uk, g)), r.take_home_60k_usd_local, 'UK sums no longer match take-home.csv'); }
+// United States, 60,000 dollars: federal tax, Social Security and Medicare
+const us = C.us, usG = 60000, usTax = bands(Math.max(0, usG - us.allow), us.tax), usSoc = socOf(us, usG), usNet = usG - usTax - usSoc;
+assert.deepEqual(Object.keys(us).sort(), ['allow', 'code', 'cur', 'name', 'note', 'soc', 'tax'], 'the US record has new rules; update the worked example');
+assert.equal(Math.round(usNet), csv('us').take_home_60k_usd_local, 'US sums no longer match take-home.csv');
+// California state tax, 90,000 dollars
+const stateTax = (s, income) => { const t = Math.max(0, income - s.deduction); return s.brackets.reduce((sum, b, i) => { const top = s.brackets[i + 1]?.from ?? Infinity; return t > b.from ? sum + (Math.min(t, top) - b.from) * b.rate : sum; }, 0); };
+const caS = usStates.states.ca, caG = 90000, caTax = stateTax(caS, caG), noTax = Object.values(usStates.states).filter(s => !s.brackets.length).map(s => s.name);
+// Ontario provincial tax, 80,000 dollars
+const upTo = (list, x) => list.reduce((sum, b, i) => { const lo = i ? list[i - 1].upTo : 0, hi = b.upTo ?? Infinity; return x > lo ? sum + (Math.min(x, hi) - lo) * b.rate : sum; }, 0);
+const on = canadaProvinces.provinces.on, onG = 80000, onBands = upTo(on.brackets, onG), onCredit = on.brackets[0].rate * on.basicPersonalAmount, onTax = onBands - onCredit;
+// Spain, Madrid, a taxable base of 35,000 euros: state half plus regional half, each less the tax on the personal minimum
+const md = spainRegions.regions.md, esBase = 35000, pm = spainRegions.personalMinimum;
+const esState = upTo(spainRegions.stateScale, esBase) - upTo(spainRegions.stateScale, pm), esRegion = upTo(md.brackets, esBase) - upTo(md.brackets, pm);
+const ct = spainRegions.regions.ct;
+const ctRegion = ct ? upTo(ct.brackets, esBase) - upTo(ct.brackets, pm) : null;
+// Switzerland, Zurich, 100,000 francs
+const zh = swissCantons.cantons.zh, zi = swissCantons.grossSalary.indexOf(100000), zhFed = swissCantons.federalTax[zi], zhSoc = swissCantons.socialAndPension[zi], zhLocal = zh.cantonalAndCommunalTax[zi];
+assert.ok(zi >= 0, '100,000 francs is no longer in grossSalary');
+const chRows = Object.values(swissCantons.cantons).map(k => [k.name, k.cantonalAndCommunalTax[zi]]).sort((a, b) => a[1] - b[1]);
+// tax traps from the CSV
+const ukTrap = csv('uk'), inTrap = csv('in');
+const guide = `### The UK: the method in full
+
+Take a salary of £${money(ukG)} in England. The record \`countries.uk\` gives a personal allowance (\`allow\`) of £${money(uk.allow)}, so £${money(ukG - uk.allow)} is taxable. The first band, up to £${money(uk.tax[0][0])} of taxable income, is taxed at ${pct(uk.tax[0][1], 0)}:
+
+| Step | Sum | Amount |
+|---|---|--:|
+| Taxable income | ${money(ukG)} − ${money(uk.allow)} | £${money(ukG - uk.allow)} |
+| Income tax | ${money(ukG - uk.allow)} × ${pct(uk.tax[0][1], 0)} | £${money(ukTax, 2)} |
+| National Insurance | (${money(ukG)} − ${money(uk.soc[0][0][0])}) × ${pct(uk.soc[0][1][1], 0)} | £${money(ukNi, 2)} |
+| **Take-home pay** | ${money(ukG)} − tax − NI | **£${money(ukNet, 2)}** |
+
+That is £${money(ukNet / 12, 2)} a month. The **effective rate**, everything taken divided by pay, is ${pct((ukTax + ukNi) / ukG)}. The **marginal rate**, what the next pound loses, is ${pct(ukMarg, 0)}: ${pct(rateAt(uk.tax, ukG - uk.allow), 0)} tax plus ${pct(rateAt(uk.soc[0], ukG), 0)} National Insurance. The two numbers answer different questions. The effective rate tells you what share of your pay you keep; the marginal rate tells you what a raise or a bonus is worth.
+
+The UK record also has \`allowTaper\`: above £${money(uk.allowTaper)}, the allowance shrinks by £1 for every £2 earned. Between £${money(ukTrap.trap_from_local)} and £${money(ukTrap.trap_to_local)} each extra pound costs 40% tax, plus 20% more because half a pound of allowance disappears, plus 2% National Insurance. That is the ${pct(ukTrap.trap_rate_on_raise, 0)} in the \`trap_rate_on_raise\` column, higher than the ${pct(uk.tax.at(-1)[1], 0)} top rate above it. Official rates: [gov.uk income tax rates](https://www.gov.uk/income-tax-rates) and [National Insurance rates](https://www.gov.uk/national-insurance-rates-letters). Try it on the [UK salary calculator](${SITE}/united-kingdom/tax-calculator/uk-salary-calculator/).
+
+### The United States: federal tax plus payroll tax
+
+On $${money(usG)}, the standard deduction of $${money(us.allow)} leaves $${money(usG - us.allow)} taxable. The first $${money(us.tax[0][0])} is taxed at ${pct(us.tax[0][1], 0)} and the rest at ${pct(us.tax[1][1], 0)}, which gives **$${money(usTax)}** of federal income tax. The \`soc\` field holds two tables: Social Security at ${pct(us.soc[0][0][1], 1)} up to $${money(us.soc[0][0][0])} of pay, and Medicare at ${pct(us.soc[1][0][1], 2)} with no cap. Together they come to **$${money(usSoc)}**, so take-home pay before state tax is **$${money(usNet)}**, exactly the \`take_home_60k_usd_local\` value in the CSV. Sources: [IRS federal income tax rates](https://www.irs.gov/filing/federal-income-tax-rates-and-brackets) and the [Social Security wage base](https://www.ssa.gov/oact/cola/cbb.html).
+
+State tax comes on top and depends entirely on where you live. In \`us-states.json\`, California's brackets start where the previous one ends (\`from\`). On $${money(caG)}, after the $${money(caS.deduction)} deduction, California takes **$${money(caTax)}**. ${noTax.length} states (${noTax.join(', ')}) have an empty \`brackets\` list: no tax on wages at all. The [US state tax calculator](${SITE}/united-states/tax-calculator/state-income-tax-calculator/) ranks all 51 at the same salary, and the [Tax Foundation's state rate table](https://taxfoundation.org/data/all/state/state-income-tax-rates/) is the source.
+
+### Canada: a provincial credit instead of an allowance
+
+Canadian provinces do not exempt the first slice of income. They tax all of it and then give a credit: the lowest rate times the basic personal amount. For Ontario at $${money(onG)}, the brackets give $${money(onBands, 2)}, and the credit is ${pct(on.brackets[0].rate, 2)} × $${money(on.basicPersonalAmount)} = $${money(onCredit, 2)}, leaving **$${money(onTax, 2)}** of provincial tax before Ontario's surtax and health premium, which the file leaves out. Federal tax and contributions are the \`ca\` record in \`countries.json\`. Rates: [CRA tax rates and brackets](https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets.html); calculator: [Canada province tax calculator](${SITE}/canada/tax-calculator/province-income-tax-calculator/).
+
+### Spain: two scales added together
+
+Spanish income tax is split in two. Half follows the state scale, the same everywhere; half follows the scale of your region. Each half is worked out on the taxable base, and then the tax on the personal minimum (€${money(pm)}) is taken off, so the minimum is relieved at the lowest rates. On a taxable base of €${money(esBase)} in Madrid, the state half is €${money(esState, 2)} and the Madrid half €${money(esRegion, 2)}: **€${money(esState + esRegion, 2)}** in total${ctRegion !== null ? `. In Catalonia the regional half on the same base is €${money(ctRegion, 2)}, so moving region alone changes the bill by €${money(Math.abs(ctRegion - esRegion), 2)}` : ''}. The taxable base is pay after social security and the work deduction, which the [Spain region calculator](${SITE}/spain/tax-calculator/region-income-tax-calculator/) works out for you. Source: [Agencia Tributaria](https://sede.agenciatributaria.gob.es/).
+
+### Switzerland: read the table, do not compute bands
+
+Each Swiss canton and commune has its own formula, so the file stores results instead of rules. At CHF ${money(100000)} in Zurich, federal tax is CHF ${money(zhFed)}, social insurance and pension CHF ${money(zhSoc)} and cantonal and communal tax CHF ${money(zhLocal)}: **CHF ${money(100000 - zhFed - zhSoc - zhLocal)}** take-home. The cantonal part alone runs from CHF ${money(chRows[0][1])} in ${chRows[0][0]} to CHF ${money(chRows.at(-1)[1])} in ${chRows.at(-1)[0]} on the same salary. For a salary between two stored points, read along a straight line. Source: the [Swiss Federal Tax Administration](https://www.estv.admin.ch/) and its [tax calculator](https://swisstaxcalculator.estv.admin.ch/); try the [Swiss canton calculator](${SITE}/switzerland/tax-calculator/canton-income-tax-calculator/).
+
+### India: a rebate that makes a cliff
+
+India's record has \`rebateBelow\`: tax is zero up to ₹${money(C.in.rebateBelow)} of taxable income, and \`rebateRelief\` limits the tax just above it to the income above the limit. Without that relief a ₹1 raise would cost tens of thousands of rupees. Even with it, between ₹${money(inTrap.trap_from_local)} and ₹${money(inTrap.trap_to_local)} of salary a raise loses ${pct(inTrap.trap_rate_on_raise, 0)} of itself, the highest rate in the CSV. Source: [Income Tax Department](https://www.incometaxindia.gov.in/); see every case on [tax traps by country](${SITE}/tax-traps/).`;
+const blocksExtra = { guide };
 let readme = readFileSync(new URL('README.md', root), 'utf8');
-for (const [name, text] of Object.entries(blocks)) {
+for (const [name, text] of Object.entries({ ...blocks, ...blocksExtra })) {
   const re = new RegExp(`(<!-- BEGIN:${name} -->)[\\s\\S]*?(<!-- END:${name} -->)`);
   if (!re.test(readme)) throw new Error(`README.md has no <!-- BEGIN:${name} --> block`);
   readme = readme.replace(re, (m, a, b) => `${a}\n${text}\n${b}`);
