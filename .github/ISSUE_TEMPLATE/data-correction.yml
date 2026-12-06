@@ -1,0 +1,40 @@
+name: Data correction
+description: A tax figure is wrong or out of date
+title: "Data: "
+labels: ["data"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: File and record
+      placeholder: "countries.json, de"
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Figure in the file
+      placeholder: "Top rate 0.45"
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Correct figure
+      placeholder: "Top rate 0.47"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source (link)
+      description: The tax authority's own page is best.
+    validations:
+      required: true
+  - type: input
+    id: year
+    attributes:
+      label: Tax year it applies to
+      placeholder: "2026"
+    validations:
+      required: true

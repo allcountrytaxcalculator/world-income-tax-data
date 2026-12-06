@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A calculator (what the site is) with a globe badge (every country). The screen shows a percent sign (tax). No background plate. -->
+  <!-- Motion for the header logo: the globe turns and the yellow key presses once every 6s. The first frame and the long rest are the still logo,
+       so tab icons and headless renders (og.html, brand kit, which stop at 4s or 8s) show it at rest. -->
+  <style>
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 6s cubic-bezier(.45,0,.25,1) .4s infinite; }
+    .key { transform-box: fill-box; transform-origin: center; animation: key 6s ease-out .9s infinite; }
+    @keyframes spin { 0%, 18%, 100% { transform: scaleX(1); } 5% { transform: scaleX(.12); } 9% { transform: scaleX(-1); } 13% { transform: scaleX(.12); } }
+    @keyframes key { 0%, 8%, 100% { transform: scale(1); } 3% { transform: scale(.7); } }
+    @media (prefers-reduced-motion: reduce) { .spin, .key { animation: none; } }
+  </style>
+  <rect x="6" y="2" width="42" height="56" rx="9" fill="#3d5ce0"/>
+  <rect x="12" y="8" width="30" height="15" rx="4" fill="#12172b"/>
+  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+    <path d="M37 11.500 30 19.500"/><circle cx="30" cy="12.500" r="1.900"/><circle cx="37" cy="18.500" r="1.900"/>
+  </g>
+  <g fill="#fff">
+    <rect x="12" y="29" width="8" height="8" rx="2.400"/><rect x="23" y="29" width="8" height="8" rx="2.400"/><rect class="key" x="34" y="29" width="8" height="8" rx="2.400" fill="#ffc53d"/>
+    <rect x="12" y="41" width="8" height="8" rx="2.400"/><rect x="23" y="41" width="8" height="8" rx="2.400"/>
+  </g>
+  <!-- globe badge -->
+  <circle cx="47" cy="47" r="16" fill="#fff"/>
+  <circle cx="47" cy="47" r="13" fill="#0d9f8f"/>
+  <g fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round">
+    <ellipse class="spin" cx="47" cy="47" rx="5.500" ry="13"/>
+    <path d="M34 47h26M36.500 40.500h21M36.500 53.500h21"/>
+  </g>
+</svg>

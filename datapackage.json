@@ -1,0 +1,130 @@
+{
+  "name": "world-income-tax-data",
+  "title": "World income tax data 2026",
+  "version": "2026.1.0",
+  "description": "Income tax bands, allowances and employee social contributions for 76 countries, with US states, Canadian provinces, Spanish regions and Swiss cantons, and take-home pay results.",
+  "homepage": "https://allcountrytaxcalculator.com/api/",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AllCountryTaxCalculator",
+      "path": "https://allcountrytaxcalculator.com"
+    }
+  ],
+  "resources": [
+    {
+      "name": "countries",
+      "path": "data/countries.json",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "us-states",
+      "path": "data/us-states.json",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "canada-provinces",
+      "path": "data/canada-provinces.json",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "spain-regions",
+      "path": "data/spain-regions.json",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "swiss-cantons",
+      "path": "data/swiss-cantons.json",
+      "format": "json",
+      "mediatype": "application/json"
+    },
+    {
+      "name": "take-home",
+      "path": "data/take-home.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "type": "string"
+          },
+          {
+            "name": "currency",
+            "type": "string"
+          },
+          {
+            "name": "units_per_usd",
+            "type": "number"
+          },
+          {
+            "name": "gross_30k_usd_local",
+            "type": "number"
+          },
+          {
+            "name": "take_home_30k_usd_local",
+            "type": "number"
+          },
+          {
+            "name": "share_taken_30k_usd",
+            "type": "number"
+          },
+          {
+            "name": "gross_60k_usd_local",
+            "type": "number"
+          },
+          {
+            "name": "take_home_60k_usd_local",
+            "type": "number"
+          },
+          {
+            "name": "share_taken_60k_usd",
+            "type": "number"
+          },
+          {
+            "name": "gross_120k_usd_local",
+            "type": "number"
+          },
+          {
+            "name": "take_home_120k_usd_local",
+            "type": "number"
+          },
+          {
+            "name": "share_taken_120k_usd",
+            "type": "number"
+          },
+          {
+            "name": "trap_from_local",
+            "type": "number"
+          },
+          {
+            "name": "trap_to_local",
+            "type": "number"
+          },
+          {
+            "name": "trap_rate_on_raise",
+            "type": "number"
+          },
+          {
+            "name": "rate_on_raise_at_top",
+            "type": "number"
+          }
+        ]
+      }
+    }
+  ]
+}

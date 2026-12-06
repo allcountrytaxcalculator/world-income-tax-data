@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+type: dataset
+title: "World income tax data 2026"
+abstract: "Income tax bands, allowances and employee social contributions for 76 countries, with US states, Canadian provinces, Spanish regions and Swiss cantons, and take-home pay results."
+authors:
+  - name: "AllCountryTaxCalculator"
+    website: "https://allcountrytaxcalculator.com/"
+    email: "support@allcountrytaxcalculator.com"
+url: "https://allcountrytaxcalculator.com/api/"
+repository-code: "https://github.com/allcountrytaxcalculator/world-income-tax-data"
+license: CC-BY-4.0
+version: "2026.1.0"
+date-released: "2026-12-06"
+keywords:
+  - income tax
+  - tax brackets
+  - take-home pay
+  - social security contributions
+  - open data

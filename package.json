@@ -1,0 +1,23 @@
+{
+  "name": "world-income-tax-data",
+  "version": "2026.1.0",
+  "description": "Income tax brackets, allowances and employee social contributions for 76 countries, US states, Canadian provinces, Spanish regions and Swiss cantons, as JSON and CSV.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./data/*": "./data/*"
+  },
+  "files": ["index.js", "data/"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/validate.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["income-tax", "tax-brackets", "tax-rates", "take-home-pay", "salary", "open-data", "dataset", "payroll", "social-security"],
+  "license": "(CC-BY-4.0 AND MIT)",
+  "author": "AllCountryTaxCalculator <support@allcountrytaxcalculator.com> (https://allcountrytaxcalculator.com/)",
+  "homepage": "https://allcountrytaxcalculator.com/api/",
+  "repository": { "type": "git", "url": "git+https://github.com/allcountrytaxcalculator/world-income-tax-data.git" },
+  "bugs": { "url": "https://github.com/allcountrytaxcalculator/world-income-tax-data/issues" }
+}
