@@ -1,0 +1,895 @@
+{
+ "taxYear": 2026,
+ "filer": "single",
+ "states": {
+  "al": {
+   "name": "Alabama",
+   "deduction": 4500,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.02
+    },
+    {
+     "from": 500,
+     "rate": 0.04
+    },
+    {
+     "from": 3000,
+     "rate": 0.05
+    }
+   ]
+  },
+  "ak": {
+   "name": "Alaska",
+   "deduction": 0,
+   "brackets": []
+  },
+  "az": {
+   "name": "Arizona",
+   "deduction": 8350,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.025
+    }
+   ]
+  },
+  "ar": {
+   "name": "Arkansas",
+   "deduction": 2470,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.02
+    },
+    {
+     "from": 4600,
+     "rate": 0.039
+    }
+   ]
+  },
+  "ca": {
+   "name": "California",
+   "deduction": 5540,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.01
+    },
+    {
+     "from": 11079,
+     "rate": 0.02
+    },
+    {
+     "from": 26264,
+     "rate": 0.04
+    },
+    {
+     "from": 41452,
+     "rate": 0.06
+    },
+    {
+     "from": 57542,
+     "rate": 0.08
+    },
+    {
+     "from": 72724,
+     "rate": 0.093
+    },
+    {
+     "from": 371479,
+     "rate": 0.103
+    },
+    {
+     "from": 445771,
+     "rate": 0.113
+    },
+    {
+     "from": 742953,
+     "rate": 0.123
+    },
+    {
+     "from": 1000000,
+     "rate": 0.133
+    }
+   ]
+  },
+  "co": {
+   "name": "Colorado",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.044
+    }
+   ]
+  },
+  "ct": {
+   "name": "Connecticut",
+   "deduction": 15000,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.02
+    },
+    {
+     "from": 10000,
+     "rate": 0.045
+    },
+    {
+     "from": 50000,
+     "rate": 0.055
+    },
+    {
+     "from": 100000,
+     "rate": 0.06
+    },
+    {
+     "from": 200000,
+     "rate": 0.065
+    },
+    {
+     "from": 250000,
+     "rate": 0.069
+    },
+    {
+     "from": 500000,
+     "rate": 0.0699
+    }
+   ]
+  },
+  "de": {
+   "name": "Delaware",
+   "deduction": 3250,
+   "brackets": [
+    {
+     "from": 2000,
+     "rate": 0.022
+    },
+    {
+     "from": 5000,
+     "rate": 0.039
+    },
+    {
+     "from": 10000,
+     "rate": 0.048
+    },
+    {
+     "from": 20000,
+     "rate": 0.052
+    },
+    {
+     "from": 25000,
+     "rate": 0.0555
+    },
+    {
+     "from": 60000,
+     "rate": 0.066
+    }
+   ]
+  },
+  "dc": {
+   "name": "District of Columbia",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.04
+    },
+    {
+     "from": 10000,
+     "rate": 0.06
+    },
+    {
+     "from": 40000,
+     "rate": 0.065
+    },
+    {
+     "from": 60000,
+     "rate": 0.085
+    },
+    {
+     "from": 250000,
+     "rate": 0.0925
+    },
+    {
+     "from": 500000,
+     "rate": 0.0975
+    },
+    {
+     "from": 1000000,
+     "rate": 0.1075
+    }
+   ]
+  },
+  "fl": {
+   "name": "Florida",
+   "deduction": 0,
+   "brackets": []
+  },
+  "ga": {
+   "name": "Georgia",
+   "deduction": 12000,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0519
+    }
+   ]
+  },
+  "hi": {
+   "name": "Hawaii",
+   "deduction": 5544,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.014
+    },
+    {
+     "from": 9600,
+     "rate": 0.032
+    },
+    {
+     "from": 14400,
+     "rate": 0.055
+    },
+    {
+     "from": 19200,
+     "rate": 0.064
+    },
+    {
+     "from": 24000,
+     "rate": 0.068
+    },
+    {
+     "from": 36000,
+     "rate": 0.072
+    },
+    {
+     "from": 48000,
+     "rate": 0.076
+    },
+    {
+     "from": 125000,
+     "rate": 0.079
+    },
+    {
+     "from": 175000,
+     "rate": 0.0825
+    },
+    {
+     "from": 225000,
+     "rate": 0.09
+    },
+    {
+     "from": 275000,
+     "rate": 0.1
+    },
+    {
+     "from": 325000,
+     "rate": 0.11
+    }
+   ]
+  },
+  "id": {
+   "name": "Idaho",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 4811,
+     "rate": 0.053
+    }
+   ]
+  },
+  "il": {
+   "name": "Illinois",
+   "deduction": 2925,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0495
+    }
+   ]
+  },
+  "in": {
+   "name": "Indiana",
+   "deduction": 1000,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0295
+    }
+   ]
+  },
+  "ia": {
+   "name": "Iowa",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.038
+    }
+   ]
+  },
+  "ks": {
+   "name": "Kansas",
+   "deduction": 12765,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.052
+    },
+    {
+     "from": 23000,
+     "rate": 0.0558
+    }
+   ]
+  },
+  "ky": {
+   "name": "Kentucky",
+   "deduction": 3360,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.035
+    }
+   ]
+  },
+  "la": {
+   "name": "Louisiana",
+   "deduction": 12875,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.03
+    }
+   ]
+  },
+  "me": {
+   "name": "Maine",
+   "deduction": 13650,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.058
+    },
+    {
+     "from": 27399,
+     "rate": 0.0675
+    },
+    {
+     "from": 64849,
+     "rate": 0.0715
+    }
+   ]
+  },
+  "md": {
+   "name": "Maryland",
+   "deduction": 6550,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.02
+    },
+    {
+     "from": 1000,
+     "rate": 0.03
+    },
+    {
+     "from": 2000,
+     "rate": 0.04
+    },
+    {
+     "from": 3000,
+     "rate": 0.0475
+    },
+    {
+     "from": 100000,
+     "rate": 0.05
+    },
+    {
+     "from": 125000,
+     "rate": 0.0525
+    },
+    {
+     "from": 150000,
+     "rate": 0.055
+    },
+    {
+     "from": 250000,
+     "rate": 0.0575
+    },
+    {
+     "from": 500000,
+     "rate": 0.0625
+    },
+    {
+     "from": 1000000,
+     "rate": 0.065
+    }
+   ]
+  },
+  "ma": {
+   "name": "Massachusetts",
+   "deduction": 4400,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.05
+    },
+    {
+     "from": 1083150,
+     "rate": 0.09
+    }
+   ]
+  },
+  "mi": {
+   "name": "Michigan",
+   "deduction": 5900,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0425
+    }
+   ]
+  },
+  "mn": {
+   "name": "Minnesota",
+   "deduction": 15300,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0535
+    },
+    {
+     "from": 33310,
+     "rate": 0.068
+    },
+    {
+     "from": 109430,
+     "rate": 0.0785
+    },
+    {
+     "from": 203150,
+     "rate": 0.0985
+    }
+   ]
+  },
+  "ms": {
+   "name": "Mississippi",
+   "deduction": 8300,
+   "brackets": [
+    {
+     "from": 10000,
+     "rate": 0.04
+    }
+   ]
+  },
+  "mo": {
+   "name": "Missouri",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 1348,
+     "rate": 0.02
+    },
+    {
+     "from": 2696,
+     "rate": 0.025
+    },
+    {
+     "from": 4044,
+     "rate": 0.03
+    },
+    {
+     "from": 5392,
+     "rate": 0.035
+    },
+    {
+     "from": 6740,
+     "rate": 0.04
+    },
+    {
+     "from": 8088,
+     "rate": 0.045
+    },
+    {
+     "from": 9436,
+     "rate": 0.047
+    }
+   ]
+  },
+  "mt": {
+   "name": "Montana",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.047
+    },
+    {
+     "from": 47500,
+     "rate": 0.0565
+    }
+   ]
+  },
+  "ne": {
+   "name": "Nebraska",
+   "deduction": 8850,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0246
+    },
+    {
+     "from": 4130,
+     "rate": 0.0351
+    },
+    {
+     "from": 24760,
+     "rate": 0.0455
+    }
+   ]
+  },
+  "nv": {
+   "name": "Nevada",
+   "deduction": 0,
+   "brackets": []
+  },
+  "nh": {
+   "name": "New Hampshire",
+   "deduction": 0,
+   "brackets": []
+  },
+  "nj": {
+   "name": "New Jersey",
+   "deduction": 1000,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.014
+    },
+    {
+     "from": 20000,
+     "rate": 0.0175
+    },
+    {
+     "from": 35000,
+     "rate": 0.035
+    },
+    {
+     "from": 40000,
+     "rate": 0.0553
+    },
+    {
+     "from": 75000,
+     "rate": 0.0637
+    },
+    {
+     "from": 500000,
+     "rate": 0.0897
+    },
+    {
+     "from": 1000000,
+     "rate": 0.1075
+    }
+   ]
+  },
+  "nm": {
+   "name": "New Mexico",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.015
+    },
+    {
+     "from": 5500,
+     "rate": 0.032
+    },
+    {
+     "from": 16500,
+     "rate": 0.043
+    },
+    {
+     "from": 33500,
+     "rate": 0.047
+    },
+    {
+     "from": 66500,
+     "rate": 0.049
+    },
+    {
+     "from": 210000,
+     "rate": 0.059
+    }
+   ]
+  },
+  "ny": {
+   "name": "New York",
+   "deduction": 8000,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.039
+    },
+    {
+     "from": 8500,
+     "rate": 0.044
+    },
+    {
+     "from": 11700,
+     "rate": 0.0515
+    },
+    {
+     "from": 13900,
+     "rate": 0.054
+    },
+    {
+     "from": 80650,
+     "rate": 0.059
+    },
+    {
+     "from": 215400,
+     "rate": 0.0685
+    },
+    {
+     "from": 1077550,
+     "rate": 0.0965
+    },
+    {
+     "from": 5000000,
+     "rate": 0.103
+    },
+    {
+     "from": 25000000,
+     "rate": 0.109
+    }
+   ]
+  },
+  "nc": {
+   "name": "North Carolina",
+   "deduction": 12750,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0399
+    }
+   ]
+  },
+  "nd": {
+   "name": "North Dakota",
+   "deduction": 16100,
+   "brackets": [
+    {
+     "from": 48475,
+     "rate": 0.0195
+    },
+    {
+     "from": 244825,
+     "rate": 0.025
+    }
+   ]
+  },
+  "oh": {
+   "name": "Ohio",
+   "deduction": 2400,
+   "brackets": [
+    {
+     "from": 26050,
+     "rate": 0.0275
+    }
+   ]
+  },
+  "ok": {
+   "name": "Oklahoma",
+   "deduction": 7350,
+   "brackets": [
+    {
+     "from": 3750,
+     "rate": 0.025
+    },
+    {
+     "from": 4900,
+     "rate": 0.035
+    },
+    {
+     "from": 7200,
+     "rate": 0.045
+    }
+   ]
+  },
+  "or": {
+   "name": "Oregon",
+   "deduction": 2910,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0475
+    },
+    {
+     "from": 4550,
+     "rate": 0.0675
+    },
+    {
+     "from": 11400,
+     "rate": 0.0875
+    },
+    {
+     "from": 125000,
+     "rate": 0.099
+    }
+   ]
+  },
+  "pa": {
+   "name": "Pennsylvania",
+   "deduction": 0,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0307
+    }
+   ]
+  },
+  "ri": {
+   "name": "Rhode Island",
+   "deduction": 16450,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0375
+    },
+    {
+     "from": 82050,
+     "rate": 0.0475
+    },
+    {
+     "from": 186450,
+     "rate": 0.0599
+    }
+   ]
+  },
+  "sc": {
+   "name": "South Carolina",
+   "deduction": 8350,
+   "brackets": [
+    {
+     "from": 3640,
+     "rate": 0.03
+    },
+    {
+     "from": 18230,
+     "rate": 0.06
+    }
+   ]
+  },
+  "sd": {
+   "name": "South Dakota",
+   "deduction": 0,
+   "brackets": []
+  },
+  "tn": {
+   "name": "Tennessee",
+   "deduction": 0,
+   "brackets": []
+  },
+  "tx": {
+   "name": "Texas",
+   "deduction": 0,
+   "brackets": []
+  },
+  "ut": {
+   "name": "Utah",
+   "deduction": 0,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.045
+    }
+   ]
+  },
+  "vt": {
+   "name": "Vermont",
+   "deduction": 12950,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0335
+    },
+    {
+     "from": 49400,
+     "rate": 0.066
+    },
+    {
+     "from": 119700,
+     "rate": 0.076
+    },
+    {
+     "from": 249700,
+     "rate": 0.0875
+    }
+   ]
+  },
+  "va": {
+   "name": "Virginia",
+   "deduction": 9680,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.02
+    },
+    {
+     "from": 3000,
+     "rate": 0.03
+    },
+    {
+     "from": 5000,
+     "rate": 0.05
+    },
+    {
+     "from": 17000,
+     "rate": 0.0575
+    }
+   ]
+  },
+  "wa": {
+   "name": "Washington",
+   "deduction": 0,
+   "brackets": []
+  },
+  "wv": {
+   "name": "West Virginia",
+   "deduction": 2000,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.0222
+    },
+    {
+     "from": 10000,
+     "rate": 0.0296
+    },
+    {
+     "from": 25000,
+     "rate": 0.0333
+    },
+    {
+     "from": 40000,
+     "rate": 0.0444
+    },
+    {
+     "from": 60000,
+     "rate": 0.0482
+    }
+   ]
+  },
+  "wi": {
+   "name": "Wisconsin",
+   "deduction": 14660,
+   "brackets": [
+    {
+     "from": 0,
+     "rate": 0.035
+    },
+    {
+     "from": 15110,
+     "rate": 0.044
+    },
+    {
+     "from": 51950,
+     "rate": 0.053
+    },
+    {
+     "from": 332720,
+     "rate": 0.0765
+    }
+   ]
+  },
+  "wy": {
+   "name": "Wyoming",
+   "deduction": 0,
+   "brackets": []
+  }
+ }
+}
