@@ -1,7 +1,7 @@
 {
   "name": "world-income-tax-data",
   "title": "World income tax data 2026",
-  "version": "2026.1.1",
+  "version": "2026.1.2",
   "description": "Income tax bands, allowances and employee social contributions for 76 countries, with US states, Canadian provinces, Spanish regions and Swiss cantons, and take-home pay results.",
   "homepage": "https://allcountrytaxcalculator.com/api/",
   "licenses": [

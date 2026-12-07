@@ -54,7 +54,7 @@ Made by `npm run build` from the data files. Do not edit by hand.
 | Norway | NOK | None | 7 | 39.8% | 75.8% | 22% general income tax plus bracket tax and 7.6% national insurance. Personal and minimum deductions are approximated as a 210,000 tax-free band. |
 | Oman | OMR | None | 1 | 0.0% | 100.0% | No personal income tax in 2026. A 5% tax on income above OMR 42,000 is planned from 2028. |
 | Pakistan | PKR | None | 8 | 35.0% | 71.0% | Salaried individual rates. |
-| Philippines | PHP | None | 6 | 35.0% | 74.6% | SSS and PhilHealth contributions are approximations. |
+| Philippines | PHP | None | 6 | 35.0% | 74.6% | Employee SSS (5%), PhilHealth (2.5%) and Pag-IBIG (2%, at most 200 pesos a month) come off pay before tax; SSS and PhilHealth are approximations. |
 | Poland | PLN | None | 2 | 32.0% | 62.9% | Tax scale with social (13.71%) and health (9%) contributions. Pension and disability contributions stop at PLN 282,600 of pay. |
 | Portugal | EUR | 4,587 | 9 | 48.0% | 64.2% | Mainland IRS rates with the standard employment deduction. The solidarity surcharge above 80,000 is not included. |
 | Qatar | QAR | None | 1 | 0.0% | 100.0% | No personal income tax on salaries. |

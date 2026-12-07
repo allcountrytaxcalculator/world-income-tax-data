@@ -117,7 +117,7 @@ India's record has `rebateBelow`: tax is zero up to ₹1,200,000 of taxable inco
 https://cdn.jsdelivr.net/gh/allcountrytaxcalculator/world-income-tax-data@main/data/countries.json
 ```
 
-Pin a release instead of `main` (for example `@v2026.1.1`) if you need the numbers to stay fixed. The same files are also on the site: `https://allcountrytaxcalculator.com/api/countries.json`.
+Pin a release instead of `main` (for example `@v2026.1.2`) if you need the numbers to stay fixed. The same files are also on the site: `https://allcountrytaxcalculator.com/api/countries.json`.
 
 **JavaScript** (Node 18 or later):
 

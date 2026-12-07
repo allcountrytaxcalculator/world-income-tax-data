@@ -2350,9 +2350,19 @@
       null,
       0
      ]
+    ],
+    [
+     [
+      120000,
+      0.02
+     ],
+     [
+      null,
+      0
+     ]
     ]
    ],
-   "note": "SSS and PhilHealth contributions are approximations."
+   "note": "Employee SSS (5%), PhilHealth (2.5%) and Pag-IBIG (2%, at most 200 pesos a month) come off pay before tax; SSS and PhilHealth are approximations."
   },
   "my": {
    "name": "Malaysia",
