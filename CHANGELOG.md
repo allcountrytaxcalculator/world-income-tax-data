@@ -2,6 +2,10 @@
 
 Versions are `year.release.fix`: the tax year, then the release within it.
 
+## 2026.1.1 (7 December 2026)
+
+- Sweden: the note now says why no employee contributions are listed. The 7% general pension contribution is cancelled by a tax credit of the same amount. No figures changed.
+
 ## 2026.1.0 (6 December 2026)
 
 First release.

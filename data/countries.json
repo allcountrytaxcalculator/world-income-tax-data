@@ -1625,7 +1625,7 @@
     "min": 28,
     "max": 36
    },
-   "note": "Average municipal tax (32%) plus 20% state tax. The basic allowance and earned income credit are rough approximations."
+   "note": "Average municipal tax (32%) plus 20% state tax. The basic allowance and earned income credit are rough approximations. The 7% general pension contribution is not shown, because a tax credit of the same amount cancels it."
   },
   "no": {
    "name": "Norway",

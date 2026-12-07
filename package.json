@@ -1,6 +1,6 @@
 {
   "name": "world-income-tax-data",
-  "version": "2026.1.0",
+  "version": "2026.1.1",
   "description": "Income tax brackets, allowances and employee social contributions for 76 countries, US states, Canadian provinces, Spanish regions and Swiss cantons, as JSON and CSV.",
   "type": "module",
   "main": "index.js",

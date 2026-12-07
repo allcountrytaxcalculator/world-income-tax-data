@@ -71,7 +71,7 @@ Made by `npm run build` from the data files. Do not edit by hand.
 | South Korea | KRW | 1,500,000 | 8 | 45.0% | 79.7% | National tax plus 10% local income tax, with the earned income deduction, the basic personal deduction and the wage earner tax credit. |
 | Spain | EUR | 2,000 | 6 | 47.0% | 70.4% | General state plus standard regional scale. Regional rates vary; the Spain regions calculator has each one. |
 | Sri Lanka | LKR | 1,800,000 | 5 | 36.0% | 62.3% | Rates for the 2026/27 year of assessment with the Rs 1,800,000 personal relief and the 8% employee EPF contribution. |
-| Sweden | SEK | 25,000 | 2 | 52.0% | 76.4% | Average municipal tax (32%) plus 20% state tax. The basic allowance and earned income credit are rough approximations. |
+| Sweden | SEK | 25,000 | 2 | 52.0% | 76.4% | Average municipal tax (32%) plus 20% state tax. The basic allowance and earned income credit are rough approximations. The 7% general pension contribution is not shown, because a tax credit of the same amount cancels it. |
 | Switzerland | CHF | None | 11 | 11.5% | 84.7% | Federal, cantonal and communal tax for the city of Zurich, with social insurance and a typical pension contribution. Other cantons differ a lot; the Swiss cantons calculator has all 26. The bands shown are the federal ones only. |
 | Taiwan | TWD | 464,000 | 5 | 40.0% | 89.4% | Exemption and deductions (464,000) and insurance premiums (3.5%) are approximations. |
 | Thailand | THB | 160,000 | 8 | 35.0% | 83.2% | Includes the personal allowance, the employment expense deduction and capped social security. |
