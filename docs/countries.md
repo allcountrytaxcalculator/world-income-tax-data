@@ -14,7 +14,7 @@ Made by `npm run build` from the data files. Do not edit by hand.
 | Botswana | BWP | None | 6 | 27.5% | 76.8% | Resident rates under the Income Tax Act in force since 1 July 2026, including the 27.5% band above P400,000. Botswana has no compulsory employee social security contribution. |
 | Brazil | BRL | None | 5 | 27.5% | 73.2% | Monthly IRPF table annualised, after INSS or the simplified discount when that is larger. Includes the 2026 relief for pay up to 5,000 a month and its phase-out to 7,350. |
 | Bulgaria | EUR | None | 1 | 10.0% | 83.9% | Flat 10% tax after capped social and health contributions. |
-| Canada | CAD | None | 5 | 33.0% | 81.0% | Federal tax, CPP and EI only. Provincial income tax is not included here; use the Canada provinces calculator for the full picture. |
+| Canada | CAD | None | 5 | 33.0% | 81.3% | Federal tax, CPP and EI only. Provincial income tax is not included here; use the Canada provinces calculator for the full picture. |
 | China | CNY | 60,000 | 7 | 45.0% | 72.7% | Comprehensive income scale with the 60,000 standard deduction. Social insurance (10.5%) and the housing fund (taken as 7%; cities set 5% to 12%) vary by city and are capped locally, which is not modelled. |
 | Colombia | COP | None | 7 | 39.0% | 80.5% | UVT bands for 2026 with the 25% exempt employment income (its cap is not applied). Solidarity pension contributions are not included. |
 | Croatia | EUR | 7,200 | 2 | 30.0% | 66.7% | Default municipal rates (20% and 30%); each town sets its own, and the higher rate is taken as 10 points above the lower one. |
