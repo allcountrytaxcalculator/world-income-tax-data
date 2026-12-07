@@ -4,7 +4,7 @@ Versions are `year.release.fix`: the tax year, then the release within it.
 
 ## 2026.1.2 (7 December 2026)
 
-- Philippines: the employee Pag-IBIG contribution (2% of pay up to a fund salary of PHP 10,000 a month, so at most PHP 200 a month, under Pag-IBIG Circular 460) now comes off pay before tax, as BIR withholding does. Take-home pay falls by up to PHP 2,400 a year and income tax by up to about PHP 600; the note and `take-home.csv` follow.
+- Philippines: the employee Pag-IBIG contribution (2% of pay up to a fund salary of PHP 10,000 a month, so at most PHP 200 a month, under Pag-IBIG Circular 460) now comes off pay before tax, as BIR withholding does. Pay after contributions falls by up to PHP 2,400 a year and income tax by up to PHP 840 (35% of 2,400); the note and `take-home.csv` follow.
 
 ## 2026.1.1 (7 December 2026)
 
